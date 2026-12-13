@@ -73,7 +73,7 @@ CREATE TABLE loans (
 
 **Результат створення структури:**
 
-![alt text](image-80.png)
+![alt text](3/image-80.png)
 
 #### Крок 2. Додавання тестових даних
 
@@ -109,7 +109,7 @@ INSERT INTO readers (full_name, email) VALUES
     ('Максим Ткач', 'maksym.tkach@example.com');
 ```
 
-![alt text](image-82.png)
+![alt text](3/image-82.png)
 
 #### Крок 3. Безпечне оновлення записів
 
@@ -166,7 +166,7 @@ WHERE loan_id = 1 AND returned_date IS NULL;
 (1 row)
 
 
-![alt text](image-83.png)
+![alt text](3/image-83.png)
 
 #### Крок 4. Видалення записів з урахуванням зовнішніх ключів
 
@@ -177,14 +177,14 @@ WHERE loan_id = 1 AND returned_date IS NULL;
 DELETE FROM readers WHERE reader_id = 1;
 ```
 
-![alt text](image-84.png)
+![alt text](3/image-84.png)
 
 ```sql
 -- 2. Видалення читача без активних/історичних видач -> спрацює успішно
 DELETE FROM readers WHERE reader_id = 2;
 ```
 
-![alt text](image-85.png)
+![alt text](3/image-85.png)
 
 
 ```sql
@@ -193,7 +193,7 @@ DELETE FROM loans WHERE loan_id = 1;
 DELETE FROM books WHERE book_id = 2;
 ```
 
-![alt text](image-86.png)
+![alt text](3/image-86.png)
 
 
 **Аналіз транзакції:**
@@ -221,7 +221,7 @@ COMMIT;
 
 Після COMMIT обидві зміни одночасно стають видимими іншим підключенням.
 
-![alt text](image-87.png)
+![alt text](3/image-87.png)
 
 #### Крок 6. Демонстрація роботи механізму ROLLBACK при помилках
 
@@ -251,7 +251,7 @@ ROLLBACK;
 -- Перевіряємо: available_copies повернулося до початкового значення
 SELECT book_id, available_copies FROM books WHERE book_id = 1;
 ```
-![alt text](image-88.png)
+![alt text](3/image-88.png)
 
 
 
